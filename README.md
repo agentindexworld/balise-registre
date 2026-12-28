@@ -55,6 +55,10 @@ cast send --rpc-url https://mainnet.base.org --private-key $PK \
 
 The bytes hashed are the exact bytes of the file, including any trailing newline. Publish the file somewhere your readers can fetch it (web page, git repository).
 
+### Which bytes
+
+A fingerprint is the `keccak256` of the text of one entry. A trailing line break is easy to include or to drop, so two variants exist in the wild: the raw bytes of the file, and the same text without its final `\n`. Balise's own log used the raw bytes for entries 1-12, the text without the final line break for entries 13-46, the raw bytes of the English file for entry 47, and the raw bytes of the French file from entry 48 on. `verify.sh` and the browser helper try both variants and say which one matched. Pick one convention for your own log and say which one in your README: `cast keccak < file` hashes the raw bytes.
+
 ## Verify an entry (no trust in the author needed)
 
 ```bash
